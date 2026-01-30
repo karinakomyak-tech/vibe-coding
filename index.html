@@ -1,0 +1,2521 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вайб-кодинг: с 0 до PRO — Презентация курса</title>
+  <meta name="description" content="Как создавать сайты, подключать ИИ-агентов и ботов, автоматизировать процессы без классического программирования. Онлайн-курс 6 недель. Школа нейросетей.">
+  <meta property="og:title" content="Вайб-кодинг: с 0 до PRO — Школа нейросетей">
+  <meta property="og:description" content="Сайты, ИИ-агенты, боты, автоматизация — без сложного кода. 6 недель. Школа нейросетей.">
+  <meta property="og:image" content="hero-title.png">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --surface: #12121a;
+      --accent: #00e5a0;
+      --accent-dim: rgba(0, 229, 160, 0.15);
+      --text: #e8e8ed;
+      --text-muted: #8888a0;
+      --border: rgba(255,255,255,0.06);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Manrope', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 4rem;
+    }
+
+    .slide {
+      min-height: 100vh;
+      padding: 4rem 5%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .slide-content {
+      max-width: 820px;
+      width: 100%;
+    }
+
+    .slide-title {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .slide-title .accent {
+      background: linear-gradient(135deg, var(--accent) 0%, #00c896 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .slide-hero .slide-title .accent {
+      display: block;
+      margin-top: 0.15em;
+    }
+
+    /* Печатающийся заголовок — место под полный текст, поверх печать + курсор */
+    .hero-title-tw {
+      position: relative;
+      min-height: 1.2em;
+    }
+    .hero-title-measure {
+      visibility: hidden;
+      display: block;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .hero-title-visible {
+      position: absolute;
+      left: 0;
+      top: 0;
+      right: 0;
+      text-align: center;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: linear-gradient(135deg, #fff 0%, var(--text-muted) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title-visible .accent {
+      display: block;
+      margin-top: 0.15em;
+      background: linear-gradient(135deg, var(--accent) 0%, #00c896 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero-title-cursor {
+      display: inline-block;
+      animation: heroCursorBlink 0.9s step-end infinite;
+      color: var(--accent);
+      margin-left: 1px;
+    }
+    .hero-title-tw.done .hero-title-cursor {
+      display: none;
+    }
+    @keyframes heroCursorBlink {
+      0%, 55% { opacity: 1; }
+      56%, 100% { opacity: 0; }
+    }
+
+    .slide-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.25rem);
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+    .slide-subtitle-bright {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Блок «Абсолютно новая программа» — подсветка */
+    #what-is {
+      position: relative;
+      overflow: hidden;
+    }
+    #what-is .badge {
+      background: linear-gradient(135deg, rgba(0, 229, 160, 0.35) 0%, rgba(0, 200, 140, 0.25) 100%);
+      color: var(--accent);
+      box-shadow: 0 0 24px rgba(0, 229, 160, 0.25);
+    }
+    #what-is .slide-title {
+      text-shadow: 0 0 40px rgba(0, 229, 160, 0.2);
+    }
+    #what-is .slide-title .accent-word {
+      background: linear-gradient(135deg, var(--accent) 0%, #00c896 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    #what-is-fireworks {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #what-is .slide-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .slide-body {
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      text-align: left;
+      margin-top: 1.5rem;
+    }
+
+    .slide-body ul {
+      list-style: none;
+    }
+
+    .slide-body li {
+      padding: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+
+    .slide-body li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.9rem;
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      border-radius: 50%;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-dim);
+      color: var(--accent);
+      padding: 0.35rem 0.9rem;
+      border-radius: 100px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Hero */
+    .slide-hero {
+      background: radial-gradient(ellipse 80% 60% at 50% 20%, var(--accent-dim) 0%, transparent 50%);
+    }
+
+    .slide-hero .slide-content {
+      max-width: 820px;
+      text-align: center;
+    }
+
+    .slide-hero .hero-text {
+      min-width: 0;
+    }
+
+    .slide-hero .slide-title {
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      margin-bottom: 1rem;
+    }
+
+    .slide-hero .slide-subtitle {
+      font-size: clamp(1rem, 2.2vw, 1.2rem);
+      color: var(--text);
+      max-width: none;
+    }
+
+    .slide-hero .slide-body {
+      text-align: center;
+    }
+
+    /* Мини-игра на титуле: 2048 */
+    .hero-game {
+      margin-top: 2rem;
+      padding: 1.5rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+      text-align: center;
+    }
+
+    .hero-game-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-game-main {
+      flex: 0 0 auto;
+      text-align: center;
+    }
+
+    .hero-game-callout {
+      flex: 0 0 auto;
+      max-width: 200px;
+      text-align: center;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(135deg, rgba(231, 76, 60, 0.4) 0%, rgba(230, 126, 34, 0.35) 50%, rgba(231, 76, 60, 0.35) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.4);
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 0 0 24px rgba(231, 76, 60, 0.45), 0 0 40px rgba(230, 126, 34, 0.2);
+      animation: calloutGlow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes calloutGlow {
+      0%, 100% { box-shadow: 0 0 24px rgba(231, 76, 60, 0.45), 0 0 40px rgba(230, 126, 34, 0.2); }
+      50% { box-shadow: 0 0 32px rgba(231, 76, 60, 0.55), 0 0 50px rgba(230, 126, 34, 0.3); }
+    }
+
+    .hero-game-callout::before {
+      content: '';
+      position: absolute;
+      left: -16px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 8px solid transparent;
+      border-right-color: rgba(255, 255, 255, 0.35);
+    }
+
+    .hero-game-callout-text {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 0;
+      line-height: 1.4;
+      text-shadow: 0 0 10px rgba(255, 255, 255, 0.5), 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-game-intro {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #e74c3c;
+      margin-bottom: 0.5rem;
+      line-height: 1.3;
+    }
+
+    .hero-game p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-game-wrap {
+      margin: 0 auto 0.75rem;
+      width: 220px;
+      height: 220px;
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 8px;
+      border: 1px solid var(--border);
+      box-sizing: border-box;
+      position: relative;
+      touch-action: none;
+    }
+
+    .game-2048-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.2);
+      padding: 6px;
+      box-sizing: border-box;
+    }
+
+    .game-2048-cell {
+      background: rgba(255,255,255,0.06);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .game-2048-cell.tile-2 { background: var(--accent-dim); color: var(--accent); }
+    .game-2048-cell.tile-4 { background: rgba(0, 229, 160, 0.25); color: var(--accent); }
+    .game-2048-cell.tile-8 { background: rgba(0, 200, 140, 0.4); color: #fff; }
+    .game-2048-cell.tile-16 { background: rgba(0, 180, 120, 0.5); color: #fff; }
+    .game-2048-cell.tile-32 { background: rgba(0, 160, 110, 0.6); color: #fff; }
+    .game-2048-cell.tile-64 { background: rgba(0, 140, 95, 0.7); color: #fff; }
+    .game-2048-cell.tile-128 { background: linear-gradient(135deg, var(--accent), #00a070); color: #fff; font-size: 1rem; }
+    .game-2048-cell.tile-256 { background: linear-gradient(135deg, var(--accent), #009060); color: #fff; font-size: 1rem; }
+    .game-2048-cell.tile-512 { background: linear-gradient(135deg, #00c896, #008050); color: #fff; font-size: 0.95rem; }
+    .game-2048-cell.tile-1024 { background: linear-gradient(135deg, #00b080, #007040); color: #fff; font-size: 0.85rem; }
+    .game-2048-cell.tile-2048 { background: linear-gradient(135deg, #00e5a0, #00a060); color: #fff; font-size: 0.8rem; box-shadow: 0 0 16px var(--accent-dim); }
+
+    .game-2048-cell.new-tile {
+      animation: tilePop 0.2s ease;
+    }
+
+    @keyframes tilePop {
+      0% { transform: scale(0); }
+      70% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .hero-game-score {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-game-score strong { color: var(--accent); }
+
+    .hero-game-result {
+      font-size: 1.05rem;
+      color: #fff;
+      font-weight: 700;
+      margin-top: 0.75rem;
+      display: none;
+      padding: 0.5rem 0.75rem;
+      background: linear-gradient(135deg, rgba(231, 76, 60, 0.3) 0%, rgba(192, 57, 43, 0.25) 100%);
+      border: 2px solid #e74c3c;
+      border-radius: 10px;
+      box-shadow: 0 0 16px rgba(231, 76, 60, 0.4);
+    }
+
+    .hero-game-result.show {
+      display: inline-block;
+      animation: resultPop 0.5s ease;
+    }
+
+    @keyframes resultPop {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .game-2048-over {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.7);
+      border-radius: 12px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .game-2048-over.show { display: flex; }
+
+    .hero-game .game-btn {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      border-radius: 100px;
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    .hero-game .game-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .hero-game .game-result {
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 1rem;
+      display: none;
+    }
+
+    .hero-game .game-result.show {
+      display: block;
+    }
+
+    .hero-game .game-result.game-over {
+      color: #e74c3c;
+    }
+
+    .hero-game .game-count {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+    }
+
+    /* Two columns */
+    .two-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      text-align: left;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-cols { grid-template-columns: 1fr; }
+    }
+
+    .col-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .col-card h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1rem;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    /* Program weeks */
+    .weeks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .week-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .week-card .week-num {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.85rem;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .week-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .week-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .program-scroll {
+      max-height: 55vh;
+      overflow-y: auto;
+      margin-top: 1.5rem;
+      padding-right: 0.5rem;
+    }
+
+    .program-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .program-scroll::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .program-card {
+      margin-bottom: 1.25rem;
+      text-align: left;
+    }
+
+    .program-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+
+    .week-result {
+      margin-top: 0.75rem !important;
+      font-size: 0.9rem !important;
+      color: var(--accent) !important;
+    }
+
+    /* CTA */
+    .cta-line {
+      margin-top: 2rem;
+      font-size: 1.15rem;
+      color: var(--text);
+    }
+
+    .cta-line strong {
+      color: var(--accent);
+    }
+
+    /* Nav */
+    .nav-dots {
+      position: fixed;
+      right: 1.5rem;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .nav-dots a {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--border);
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .nav-dots a:hover,
+    .nav-dots a.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    /* List with emoji / check */
+    .check-list {
+      list-style: none;
+      text-align: left;
+      max-width: 520px;
+      margin: 1.5rem auto 0;
+    }
+
+    .check-list li {
+      padding: 0.6rem 0;
+      padding-left: 2rem;
+      position: relative;
+      color: var(--text);
+    }
+
+    .check-list li::before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .slide-body.center ul {
+      display: inline-block;
+      text-align: left;
+      margin: 0 auto;
+    }
+
+    /* Format result */
+    .result-cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem 1.5rem;
+      min-width: 160px;
+      text-align: center;
+    }
+
+    .result-card .icon {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .result-card strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+    }
+
+    .result-card span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Final CTA */
+    .slide-final .slide-title {
+      margin-bottom: 1.5rem;
+    }
+
+    .slide-final .slide-subtitle {
+      color: var(--text);
+      font-size: 1.2rem;
+    }
+
+    /* Branding footer */
+    .brand-footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 0.75rem 1.5rem;
+      background: rgba(10, 10, 15, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      z-index: 50;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .brand-footer .brand-name {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0;
+      white-space: nowrap;
+    }
+
+    .brand-footer strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .brand-footer .brand-secondary {
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    .brand-footer .sep {
+      color: var(--border);
+      font-weight: 300;
+    }
+
+    /* Brand slide (author + photo) */
+    .slide-brand {
+      padding-bottom: 4rem;
+    }
+
+    .slide-title-brand {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+    }
+
+    .slide-title-brand .brand-main {
+      color: var(--text);
+      -webkit-text-fill-color: var(--text);
+      background: none;
+    }
+
+    .slide-title-brand .brand-sub {
+      color: var(--text-muted);
+      font-weight: 500;
+      -webkit-text-fill-color: var(--text-muted);
+      background: none;
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      flex-wrap: wrap;
+      margin-top: 2rem;
+      text-align: left;
+    }
+
+    .brand-photo-wrap {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--accent-dim);
+      flex-shrink: 0;
+      background: var(--surface);
+    }
+
+    .brand-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-photo-wrap .placeholder {
+      width: 100%;
+      height: 100%;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.75rem;
+      padding: 1rem;
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .brand-photo-wrap .placeholder.show {
+      display: flex;
+    }
+
+    .brand-photo-wrap img[src=""],
+    .brand-photo-wrap img:not([src]) {
+      display: none;
+    }
+
+    .brand-photo-wrap img[src=""] + .placeholder,
+    .brand-photo-wrap img:not([src]) + .placeholder {
+      display: flex;
+    }
+
+    .brand-text h3 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.25rem;
+      color: var(--accent);
+      margin-bottom: 0.35rem;
+    }
+
+    .brand-text p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    /* Примеры — компактный список с анимацией */
+    .examples-list {
+      list-style: none;
+      max-width: 720px;
+      margin: 1.5rem auto 0;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+    }
+    @media (min-width: 640px) {
+      .examples-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .examples-list li {
+      padding: 0.65rem 1rem 0.65rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      border-left: 3px solid var(--accent);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.4;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.4s ease, transform 0.4s ease;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .slide.animate.in-view .examples-list li {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .slide.animate.in-view .examples-list li:nth-child(1) { transition-delay: 0.05s; }
+    .slide.animate.in-view .examples-list li:nth-child(2) { transition-delay: 0.1s; }
+    .slide.animate.in-view .examples-list li:nth-child(3) { transition-delay: 0.15s; }
+    .slide.animate.in-view .examples-list li:nth-child(4) { transition-delay: 0.2s; }
+    .slide.animate.in-view .examples-list li:nth-child(5) { transition-delay: 0.25s; }
+    .slide.animate.in-view .examples-list li:nth-child(6) { transition-delay: 0.3s; }
+    .slide.animate.in-view .examples-list li:nth-child(7) { transition-delay: 0.35s; }
+    .slide.animate.in-view .examples-list li:nth-child(8) { transition-delay: 0.4s; }
+    .examples-list li:hover {
+      border-left-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(0, 229, 160, 0.06);
+    }
+    .examples-list li strong {
+      display: inline;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .examples-list li strong::after {
+      content: ' ';
+    }
+    .examples-list-footer {
+      margin-top: 1.25rem;
+      font-size: 1rem;
+      color: var(--accent);
+      font-weight: 600;
+      font-style: italic;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.4s ease 0.45s, transform 0.4s ease 0.45s;
+    }
+    .slide.animate.in-view .examples-list-footer {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Product examples — carousel (оставлено для совместимости, не используется) */
+    .products-carousel-wrap {
+      position: relative;
+      margin-top: 2rem;
+      max-width: 100%;
+    }
+
+    .products-carousel {
+      display: flex;
+      gap: 1.25rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 0.5rem 0 1rem;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .products-carousel::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    .products-carousel::-webkit-scrollbar-track {
+      background: var(--surface);
+      border-radius: 3px;
+    }
+
+    .products-carousel::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 3px;
+    }
+
+    .products-carousel::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    .product-card {
+      flex: 0 0 min(280px, 85vw);
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      text-align: left;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-dim);
+    }
+
+    .product-card .product-preview {
+      height: 160px;
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .product-card .product-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-card .product-info {
+      padding: 1rem 1.25rem;
+    }
+
+    .product-card .product-info strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    .product-card .product-info span {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .carousel-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .carousel-nav-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .carousel-nav-btn:hover {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .carousel-nav-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    /* Animations */
+    .slide.animate {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .slide.animate.in-view {
+      opacity: 1;
+      transform: none;
+    }
+
+    .slide.animate .slide-content > * {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .slide.animate.in-view .slide-content > .badge { transition-delay: 0.05s; }
+    .slide.animate.in-view .slide-content > .slide-title { transition-delay: 0.1s; }
+    .slide.animate.in-view .slide-content > .slide-subtitle { transition-delay: 0.15s; }
+    .slide.animate.in-view .slide-content > .slide-body { transition-delay: 0.2s; }
+    .slide.animate.in-view .slide-content > .two-cols,
+    .slide.animate.in-view .slide-content > .weeks-grid,
+    .slide.animate.in-view .slide-content > .result-cards,
+    .slide.animate.in-view .slide-content > .products-carousel-wrap { transition-delay: 0.15s; }
+    .slide.animate.in-view .slide-content > .check-list { transition-delay: 0.15s; }
+    .slide.animate.in-view .slide-content > .cta-line { transition-delay: 0.25s; }
+
+    .slide.animate.in-view .slide-content > * {
+      opacity: 1;
+      transform: none;
+    }
+
+    .slide.animate.in-view .week-card,
+    .slide.animate.in-view .result-card,
+    .slide.animate.in-view .col-card,
+    .slide.animate.in-view .product-card {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .slide.animate.in-view .week-card:nth-child(1),
+    .slide.animate.in-view .result-card:nth-child(1),
+    .slide.animate.in-view .product-card:nth-child(1) { transition-delay: 0.2s; opacity: 1; transform: none; }
+    .slide.animate.in-view .week-card:nth-child(2),
+    .slide.animate.in-view .result-card:nth-child(2),
+    .slide.animate.in-view .product-card:nth-child(2) { transition-delay: 0.28s; opacity: 1; transform: none; }
+    .slide.animate.in-view .week-card:nth-child(3),
+    .slide.animate.in-view .result-card:nth-child(3),
+    .slide.animate.in-view .product-card:nth-child(3) { transition-delay: 0.36s; opacity: 1; transform: none; }
+    .slide.animate.in-view .week-card:nth-child(4),
+    .slide.animate.in-view .result-card:nth-child(4),
+    .slide.animate.in-view .product-card:nth-child(4) { transition-delay: 0.44s; opacity: 1; transform: none; }
+    .slide.animate.in-view .week-card:nth-child(5),
+    .slide.animate.in-view .product-card:nth-child(5) { transition-delay: 0.52s; opacity: 1; transform: none; }
+    .slide.animate.in-view .week-card:nth-child(6),
+    .slide.animate.in-view .product-card:nth-child(6) { transition-delay: 0.6s; opacity: 1; transform: none; }
+    .slide.animate.in-view .week-card:nth-child(7) { transition-delay: 0.68s; opacity: 1; transform: none; }
+    .slide.animate.in-view .product-card:nth-child(7) { transition-delay: 0.68s; opacity: 1; transform: none; }
+    .slide.animate.in-view .product-card:nth-child(8) { transition-delay: 0.76s; opacity: 1; transform: none; }
+    .slide.animate.in-view .col-card:nth-child(1) { transition-delay: 0.2s; opacity: 1; transform: none; }
+    .slide.animate.in-view .col-card:nth-child(2) { transition-delay: 0.28s; opacity: 1; transform: none; }
+    .slide.animate.in-view .col-card:nth-child(3) { transition-delay: 0.36s; opacity: 1; transform: none; }
+    .slide.animate.in-view .col-card:nth-child(4) { transition-delay: 0.44s; opacity: 1; transform: none; }
+
+    .slide.animate.in-view .check-list li {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .slide.animate.in-view .check-list li:nth-child(1) { transition-delay: 0.2s; opacity: 1; transform: none; }
+    .slide.animate.in-view .check-list li:nth-child(2) { transition-delay: 0.26s; opacity: 1; transform: none; }
+    .slide.animate.in-view .check-list li:nth-child(3) { transition-delay: 0.32s; opacity: 1; transform: none; }
+    .slide.animate.in-view .check-list li:nth-child(4) { transition-delay: 0.38s; opacity: 1; transform: none; }
+    .slide.animate.in-view .check-list li:nth-child(5) { transition-delay: 0.44s; opacity: 1; transform: none; }
+    .slide.animate.in-view .check-list li:nth-child(6) { transition-delay: 0.5s; opacity: 1; transform: none; }
+    .slide.animate.in-view .check-list li:nth-child(7) { transition-delay: 0.56s; opacity: 1; transform: none; }
+    .slide.animate.in-view .check-list li:nth-child(8) { transition-delay: 0.62s; opacity: 1; transform: none; }
+
+    @keyframes softGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.85; }
+    }
+
+    .slide-hero .badge {
+      animation: softGlow 3s ease-in-out infinite;
+    }
+
+    /* CTA button */
+    .cta-btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.9rem 2rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-family: 'Manrope', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 100px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 229, 160, 0.35);
+    }
+
+    .cta-btn.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    .cta-btn.secondary:hover {
+      background: var(--accent-dim);
+    }
+
+    .cta-btn:focus-visible,
+    .carousel-nav-btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .cta-link {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 0.75rem;
+      display: inline-block;
+    }
+
+    .cta-link:hover {
+      color: var(--accent);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slide.animate,
+      .slide.animate .slide-content > *,
+      .slide.animate.in-view .week-card,
+      .slide.animate.in-view .result-card,
+      .slide.animate.in-view .product-card,
+      .slide.animate.in-view .col-card,
+      .slide.animate.in-view .check-list li {
+        transition: none;
+      }
+      .slide-hero .badge { animation: none; }
+    }
+
+    .hero-cta-wrap {
+      margin-top: 1.5rem;
+    }
+
+    .final-cta-wrap {
+      margin-top: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .social-proof {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-top: 1rem;
+    }
+
+    .examples-list-reveal {
+      max-width: 720px;
+      margin: 1.25rem auto 0;
+      padding: 0.65rem 1rem 0.65rem 1.25rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+      transition: box-shadow 0.2s ease, border-left-color 0.2s ease, opacity 0.4s ease 0.45s, transform 0.4s ease 0.45s;
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    .slide.animate.in-view .examples-list-reveal {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .examples-list-reveal:hover {
+      border-left-color: var(--accent);
+      box-shadow: 0 2px 12px rgba(0, 229, 160, 0.06);
+    }
+    .vibe-reveal-trigger {
+      background: none;
+      border: 1px dashed var(--text-muted);
+      color: var(--text-muted);
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      font-family: inherit;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: border-color 0.25s, color 0.25s, opacity 0.25s;
+    }
+    .vibe-reveal-trigger:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .vibe-reveal-block {
+      display: inline-flex;
+      max-width: 90%;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+    .vibe-reveal-block.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .examples-list-reveal:has(.vibe-reveal-block.revealed) .vibe-reveal-trigger {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .vibe-reveal-text {
+      display: inline-block;
+      padding: 0.75rem 1.25rem;
+      background: linear-gradient(135deg, rgba(0, 229, 160, 0.2) 0%, rgba(0, 200, 140, 0.15) 100%);
+      border: 1px solid var(--accent-dim);
+      border-radius: 12px;
+      color: var(--accent);
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 0 20px rgba(0, 229, 160, 0.15);
+    }
+
+    .brand-footer a {
+      color: inherit;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .brand-footer a:hover {
+      color: var(--accent);
+    }
+
+    /* Лоадер при первом заходе */
+    .page-loader {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+    .page-loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .page-loader-text {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.02em;
+    }
+
+    /* Плавающая кнопка CTA */
+    .float-cta {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 50;
+      padding: 0.65rem 1.25rem;
+      background: var(--accent);
+      color: var(--bg);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 100px;
+      text-decoration: none;
+      box-shadow: 0 4px 24px rgba(0, 229, 160, 0.4);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: transform 0.4s ease, opacity 0.4s ease;
+      pointer-events: none;
+    }
+    .float-cta.visible {
+      transform: translateY(0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .float-cta:hover {
+      box-shadow: 0 6px 28px rgba(0, 229, 160, 0.5);
+    }
+
+    /* След за курсором на герое */
+    .cursor-glow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0, 229, 160, 0.12) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      transform: translate(-50%, -50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .cursor-glow.visible {
+      opacity: 1;
+    }
+    #hero { position: relative; z-index: 1; }
+
+    /* Параллакс на герое */
+    .slide-hero .hero-parallax {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .slide-hero .hero-parallax-layer {
+      position: absolute;
+      width: 140%;
+      height: 140%;
+      left: -20%;
+      top: -20%;
+      background: radial-gradient(ellipse 80% 60% at 50% 30%, var(--accent-dim) 0%, transparent 50%);
+      will-change: transform;
+    }
+    .slide-hero .slide-content { position: relative; z-index: 1; }
+
+    /* 3D наклон карточек тарифов */
+    .col-card-tilt {
+      transform-style: preserve-3d;
+      perspective: 1000px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .col-card-tilt:hover {
+      box-shadow: 0 12px 40px rgba(0, 229, 160, 0.15);
+    }
+
+    /* Конфетти контейнер */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 9998;
+    }
+
+    /* Модальное окно формы */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+    .modal-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      cursor: pointer;
+    }
+    .modal-box {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      transition: max-width 0.25s ease;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2rem;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+    .modal-box.modal-box--iframe {
+      max-width: 520px;
+    }
+    .modal-box.modal-box--embed {
+      max-width: min(720px, 96vw);
+      width: 100%;
+    }
+    #courseModalGetcourseEmbed .course-form input,
+    .modal-getcourse-embed-wrap input[type="text"] {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .modal-getcourse-embed-wrap input[type="text"]:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+    .modal-getcourse-embed-wrap .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .modal-getcourse-embed-wrap .form-hint {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 2.5rem;
+      height: 2.5rem;
+      padding: 0;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.5rem;
+      line-height: 1;
+      cursor: pointer;
+      border-radius: 50%;
+      transition: color 0.2s, background 0.2s;
+    }
+    .modal-close:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .modal-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+    .modal-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .course-form .form-group {
+      margin-bottom: 1rem;
+    }
+    .course-form label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.35rem;
+    }
+    .course-form input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .course-form input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.8;
+    }
+    .course-form input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-dim);
+    }
+    .form-group--submit {
+      margin-top: 1.25rem;
+      margin-bottom: 0;
+    }
+    .cta-btn--full {
+      width: 100%;
+      margin-top: 0;
+    }
+    .modal-success {
+      text-align: center;
+      padding: 1rem 0;
+    }
+    .modal-success-text {
+      font-size: 1.05rem;
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .modal-iframe-wrap {
+      width: 100%;
+      min-height: 400px;
+      height: 75vh;
+      max-height: 600px;
+    }
+    .modal-iframe-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: 8px;
+    }
+    .modal-getcourse-embed-wrap {
+      width: 100%;
+      min-height: 280px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-loader" id="pageLoader">
+    <span class="page-loader-text">ВАЙБ-КОДИНГ</span>
+  </div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <a href="#final" class="float-cta" id="floatCta">Записаться</a>
+
+  <!-- Модальное окно формы «Получить курс» -->
+  <div class="modal-overlay" id="courseModal" aria-hidden="true" role="dialog" aria-labelledby="courseModalTitle" aria-modal="true">
+    <div class="modal-backdrop" id="courseModalBackdrop"></div>
+    <div class="modal-box">
+      <button type="button" class="modal-close" id="courseModalClose" aria-label="Закрыть">&times;</button>
+      <div class="modal-form-wrap" id="courseModalFormWrap">
+      <h2 class="modal-title" id="courseModalTitle">Записаться на курс</h2>
+      <p class="modal-subtitle">Оставьте контакты — мы свяжемся с вами и расскажем о форматах участия.</p>
+      <form class="course-form" id="courseForm" novalidate>
+        <div class="form-group">
+          <label for="courseName">Имя</label>
+          <input type="text" id="courseName" name="name" required placeholder="Как к вам обращаться?" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label for="courseEmail">Email</label>
+          <input type="email" id="courseEmail" name="email" required placeholder="example@mail.ru" autocomplete="email">
+        </div>
+        <div class="form-group">
+          <label for="coursePhone">Телефон или Telegram</label>
+          <input type="text" id="coursePhone" name="contact" placeholder="+7 или @username" autocomplete="tel">
+        </div>
+        <div class="form-group form-group--submit">
+          <button type="submit" class="cta-btn cta-btn--full">Отправить заявку</button>
+        </div>
+      </form>
+      <div class="modal-success" id="courseModalSuccess" hidden>
+        <p class="modal-success-text">Спасибо! Мы получили заявку и свяжемся с вами в ближайшее время.</p>
+      </div>
+      </div>
+      <div class="modal-iframe-wrap" id="courseModalIframeWrap" style="display: none;" aria-hidden="true">
+        <iframe id="courseModalIframe" title="Заявка на курс в GetCourse"></iframe>
+      </div>
+      <!-- Вставка формы GetCourse (код из виджета): показывается при GETCOURSE_USE_EMBED = true -->
+      <div class="modal-getcourse-embed-wrap" id="courseModalGetcourseEmbedWrap" style="display: none;" aria-hidden="true">
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js" crossorigin="anonymous"></script>
+        <div id="courseModalGetcourseEmbed">
+          <form id="ltForm5055606" class="course-form" data-id="2209793268" action="https://xeniabaranova-school.ru/pl/lite/block-public/process-html?id=2209793268" method="post" target="_blank" data-open-new-window="0" data-sequential-request="1">
+            <input type="hidden" name="formParams[setted_offer_id]">
+            <input type="hidden" name="formParams[willCreatePaidDeal]" value="">
+            <input type="hidden" name="__gc__internal__form__helper" value="">
+            <input type="hidden" name="__gc__internal__form__helper_ref" value="">
+            <div class="form-group"><label for="gc_full_name">Имя</label><input type="text" id="gc_full_name" maxlength="60" placeholder="Введите ваше имя" name="formParams[full_name]" value=""></div>
+            <div class="form-group"><label for="gc_phone">Телефон</label><input type="tel" id="gc_phone" name="formParams[phone]" value="" maxlength="60" placeholder="+7 999 888-77-66" inputmode="tel"><small class="form-hint">В международном формате: +7 999 888-77-66</small></div>
+            <div class="form-group"><label for="gc_email">Email</label><input type="text" id="gc_email" maxlength="60" placeholder="Введите ваш эл. адрес" name="formParams[email]" value=""></div>
+            <div class="form-group form-group--submit"><button type="submit" id="button3973726" class="cta-btn cta-btn--full" onclick="if(window['btnprs697c7c1b5b1df']){return false;}window['btnprs697c7c1b5b1df']=true;setTimeout(function(){window['btnprs697c7c1b5b1df']=false},6000);return true;">ОТПРАВИТЬ</button></div>
+            <input name="formParams[dealCustomFields][762528]" type="hidden">
+            <input name="formParams[dealCustomFields][762529]" type="hidden">
+            <input name="formParams[dealCustomFields][762530]" type="hidden">
+            <input name="formParams[dealCustomFields][762531]" type="hidden">
+            <input name="formParams[dealCustomFields][762532]" type="hidden">
+            <input type="hidden" id="1554917697c7c1b4eff9" name="__gc__internal__form__helper" class="__gc__internal__form__helper" value="">
+            <input type="hidden" id="1554917697c7c1b4eff9ref" name="__gc__internal__form__helper_ref" class="__gc__internal__form__helper_ref" value="">
+            <input type="hidden" name="requestTime" value="1769765915">
+            <input type="hidden" name="requestSimpleSign" value="27964ebf0aa479312ca7f7ce7fc048a7">
+            <input type="hidden" name="isHtmlWidget" value="1">
+          </form>
+          <span id="gccounterImgContainer"></span>
+          <script>
+            window.addEventListener('load', function(){
+              var loc = document.getElementById("1554917697c7c1b4eff9");
+              if (loc) loc.value = window.location.href;
+              var ref = document.getElementById("1554917697c7c1b4eff9ref");
+              if (ref) ref.value = document.referrer;
+              var statUrl = "https://xeniabaranova-school.ru/stat/counter?ref=" + encodeURIComponent(document.referrer) + "&loc=" + encodeURIComponent(document.location.href);
+              var container = document.getElementById('gccounterImgContainer');
+              if (container) container.innerHTML = "<img width=1 height=1 style='display:none' id='gccounterImg' src='" + statUrl + "'/>";
+            });
+          </script>
+        </div>
+        <script>
+        (function() {
+          if (typeof $ === 'undefined') return;
+          $(function() {
+            var phoneInput = document.getElementById('gc_phone');
+            if (phoneInput) phoneInput.setAttribute('inputmode', 'tel');
+          });
+        })();
+        </script>
+      </div>
+    </div>
+  </div>
+
+  <nav class="nav-dots" aria-hidden="true">
+    <a href="#hero" class="active" title="Титул"></a>
+    <a href="#goal" title="Что даст курс"></a>
+    <a href="#for-who" title="Для кого"></a>
+    <a href="#what-is" title="Новая программа"></a>
+    <a href="#examples" title="Примеры"></a>
+    <a href="#results" title="Результат курса"></a>
+    <a href="#program" title="Программа"></a>
+    <a href="#special" title="Особенности"></a>
+    <a href="#format" title="Форматы участия"></a>
+    <a href="#tariff-base" title="Тариф БАЗА"></a>
+    <a href="#tariff-pro" title="Тариф PRO"></a>
+    <a href="#bonuses" title="Бонусы"></a>
+    <a href="#final" title="Вопросы"></a>
+  </nav>
+
+  <section class="slide slide-hero animate" id="hero">
+    <div class="hero-parallax" aria-hidden="true">
+      <div class="hero-parallax-layer" id="heroParallaxLayer"></div>
+    </div>
+    <div class="slide-content">
+      <div class="hero-text" style="max-width: 720px; margin: 0 auto;">
+        <div class="badge">Онлайн-курс · <span class="count-up" data-count="6" data-suffix=" недель">0</span></div>
+        <h1 class="slide-title hero-title-tw">
+          <span class="hero-title-measure" aria-hidden="true">ВАЙБ-КОДИНГ: <span class="accent">С 0 ДО PRO</span></span>
+          <span class="hero-title-visible"><span class="hero-title-typed"></span><span class="hero-title-cursor" aria-hidden="true">|</span></span>
+        </h1>
+        <p class="slide-subtitle">Как создавать сайты, подключать ИИ-агентов, GPT-ассистентов и ботов, автоматизировать процессы, контент и продажи без классического программирования и сложного кода.</p>
+        <p class="slide-body" style="color: var(--text); margin-top: 1rem;">Даже если вы не IT'шник. Или короче: без программирования и боли.</p>
+        <div class="hero-cta-wrap">
+          <a href="#final" class="cta-btn">Записаться на курс</a>
+        </div>
+        <div class="hero-game" id="heroGame">
+          <h2 class="hero-game-intro">Сыграем?</h2>
+          <p>Попробуй собрать плитку 2048 прямо здесь.</p>
+          <p>Ходи <strong>стрелками</strong> (ПК) или <strong>свайпом</strong> (телефон). Цель: собрать 2048.</p>
+          <div class="hero-game-row">
+            <div class="hero-game-main">
+              <div class="hero-game-wrap" id="gameWrap" tabindex="0" aria-label="Игра 2048">
+                <div class="game-2048-grid" id="game2048Grid"></div>
+                <div class="game-2048-over" id="game2048Over">Игра окончена</div>
+              </div>
+              <p class="hero-game-score">Счёт: <strong id="gameScore">0</strong></p>
+              <p class="hero-game-result" id="gameResult">Скоро ты сможешь сделать также! ☺️☺️☺️</p>
+              <button type="button" class="game-btn" id="gameRestart">Новая игра</button>
+            </div>
+            <div class="hero-game-callout" aria-hidden="true">
+              <p class="hero-game-callout-text">Скоро ты сможешь также ☺️☺️☺️</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide animate" id="goal">
+    <div class="slide-content">
+      <div class="badge">Результат</div>
+      <h2 class="slide-title">Что даст вам курс</h2>
+      <ul class="check-list" style="max-width: 640px; margin: 0 auto;">
+        <li><strong>01</strong> Понимание, как работают сайты и интернет (от браузера и сервера до кода — простым языком)</li>
+        <li><strong>02</strong> Навык создавать веб-страницы с нуля (HTML и CSS, первая страница и мини-проект)</li>
+        <li><strong>03</strong> Опыт создания онлайн-сервисов без классического программирования (no-code и вайб-кодинг на lovable.dev)</li>
+        <li><strong>04</strong> Умение публиковать и показывать свои проекты (GitHub, публичные ссылки, демонстрация работ)</li>
+        <li><strong>05</strong> Понимание, как «оживлять» сайты (JavaScript, интерактив, логика, работа с ошибками)</li>
+      </ul>
+      <p class="cta-line">Инструменты для работы, жизни и дохода — за 6 недель.</p>
+    </div>
+  </section>
+
+  <section class="slide animate" id="for-who">
+    <div class="slide-content">
+      <div class="badge">Аудитория</div>
+      <h2 class="slide-title">Для кого этот курс</h2>
+      <ul class="check-list" style="max-width: 620px; margin: 0 auto;">
+        <li><strong>Новичков</strong>, которые боятся кода, но хотят зарабатывать на ИИ (программирование кажется сложным и «не для меня»)</li>
+        <li><strong>Экспертов, фрилансеров, предпринимателей</strong> — нужно быстрее запускать сайты, сервисы, MVP и автоматизировать процессы</li>
+        <li><strong>Маркетологов, SMM, продюсеров, контент-специалистов</strong> — хотят использовать ИИ как рабочий инструмент, а не игрушку</li>
+        <li><strong>Всех, кто хочет создавать ИИ-инструменты, сайты и сервисы</strong>, а не просто «играть с ChatGPT»</li>
+      </ul>
+      <p class="cta-line">Если вы не программист — это нормально. Так и задумано: курс для людей, а не для разработчиков.</p>
+    </div>
+  </section>
+
+  <section class="slide animate" id="what-is">
+    <canvas id="what-is-fireworks" aria-hidden="true"></canvas>
+    <div class="slide-content">
+      <div class="badge">Программа</div>
+      <h2 class="slide-title">Абсолютно <span class="accent-word">новая</span> программа</h2>
+      <p class="slide-subtitle slide-subtitle-bright">Для выпускников школы и новичков</p>
+      <p class="slide-body" style="text-align: center; font-size: 1.15rem; color: var(--text);">Вайб-кодинг — это новый способ создавать цифровые продукты без классического программирования.</p>
+    </div>
+  </section>
+
+  <section class="slide animate" id="examples">
+    <div class="slide-content">
+      <div class="badge">Примеры</div>
+      <h2 class="slide-title">Что можно сделать на вайб-кодинге</h2>
+      <p class="slide-subtitle">Примеры продуктов, которые ты соберёшь на курсе</p>
+      <ul class="examples-list">
+        <li><strong>Лендинг или визитка</strong> — одностраничный сайт о себе, проекте или услуге. HTML + CSS, первый результат за неделю.</li>
+        <li><strong>Сервис с формами</strong> — сбор заявок, опросы, мини-калькуляторы. No-code (lovable.dev).</li>
+        <li><strong>Первый код и страница</strong> — своя веб-страница в Cursor. Цвета, шрифты, структура.</li>
+        <li><strong>Простой MVP или бот</strong> — от подборки до прототипа. ИИ помогает с логикой и интерфейсом.</li>
+        <li><strong>Портфолио или блог</strong> — проекты, контакты, ссылки. GitHub — показываешь работодателям.</li>
+        <li><strong>Сайт проекта или команды</strong> — презентация продукта или стека. Уже через несколько недель.</li>
+        <li><strong>Интерактивная страница</strong> — кнопки, формы, реакции. JavaScript по шагам с ИИ.</li>
+        <li><strong>Идея для стартапа</strong> — от «хочу сделать» до рабочего прототипа. Вайб-кодинг с нуля.</li>
+      </ul>
+      <div class="examples-list-reveal">
+        <button type="button" class="vibe-reveal-trigger" id="vibeRevealBtn" aria-expanded="false" aria-controls="vibeRevealBlock">Секрет этой страницы</button>
+        <span class="vibe-reveal-block" id="vibeRevealBlock" role="region" aria-live="polite" hidden>
+          <span class="vibe-reveal-text">Этот сайт сделан за 30 минут при помощи вайб-кодинга</span>
+        </span>
+      </div>
+      <p class="examples-list-footer">И многое другое — всё зависит от твоей фантазии.</p>
+    </div>
+  </section>
+
+  <section class="slide animate" id="results">
+    <div class="slide-content">
+      <div class="badge">Итог</div>
+      <h2 class="slide-title">Результат курса</h2>
+      <p class="slide-subtitle">После прохождения курса вы:</p>
+      <ul class="check-list" style="max-width: 620px; margin: 0 auto;">
+        <li>понимаете, как работает интернет и сайты (браузер, сервер, код — без технической перегрузки)</li>
+        <li>умеете создавать веб-страницы с нуля (HTML, CSS, структура и стили)</li>
+        <li>создали собственную веб-страницу и онлайн-сервис (мини-проект + проект на lovable.dev)</li>
+        <li>понимаете основы работы с GitHub (публикация проектов и публичные ссылки)</li>
+        <li>разобрались, как работает интерактив на сайтах (JavaScript, события, реакции, ошибки)</li>
+        <li>имеете готовый итоговый проект (сайт или сервис, собранный и опубликованный)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="slide animate" id="program">
+    <div class="slide-content">
+      <div class="badge">Программа</div>
+      <h2 class="slide-title">Программа курса</h2>
+      <p class="slide-subtitle">Листай вниз — полная программа по неделям</p>
+      <div class="program-scroll">
+        <div class="week-card program-card">
+          <span class="week-num">Вводный урок</span>
+          <h4>Вайб-кодинг и новая реальность</h4>
+          <p>Разберётесь, что такое вайб-кодинг и чем он отличается от классического программирования; поймёте, почему сегодня код — это не про синтаксис, а про мышление; увидите примеры того, что можно делать без глубокого знания кода; получите обзор курса и правила: можно ошибаться и не понимать всё сразу.</p>
+          <p class="week-result"><strong>Результат:</strong> понимаете, зачем вы здесь и какой результат получите.</p>
+        </div>
+        <div class="week-card program-card">
+          <span class="week-num">Неделя 1</span>
+          <h4>Вход в цифровую среду и инструменты</h4>
+          <p>Как работает компьютер и интернет (файлы, папки, расширения; как сайт появляется в браузере; сервер, браузер, код). Подготовка среды (VPN при необходимости, установка Cursor, обзор интерфейса и работы с ИИ). Браузер как инструмент разработчика (DevTools в Chrome, консоль, практика на простых примерах).</p>
+          <p class="week-result"><strong>Результат недели:</strong> не теряетесь в интерфейсах, понимаете, где и как происходит работа сайта.</p>
+        </div>
+        <div class="week-card program-card">
+          <span class="week-num">Неделя 2</span>
+          <h4>Первый код и первый результат</h4>
+          <p>HTML (логика, структура страницы, первая страница в Cursor). CSS (цвета, шрифты, отступы, визуальное оформление, практика стилизации). Мини-проект (личная страница или визитка, использование ИИ в процессе).</p>
+          <p class="week-result"><strong>Результат недели:</strong> первая собственная веб-страница.</p>
+        </div>
+        <div class="week-card program-card">
+          <span class="week-num">Неделя 3</span>
+          <h4>Вайб-кодинг и no-code (lovable.dev)</h4>
+          <p>Знакомство с lovable.dev (регистрация, интерфейс, примеры сервисов). Создание сервиса (формы, кнопки, поля, настройка логики, связка с ИИ). Публикация и тестирование (публикация проекта, проверка на разных устройствах).</p>
+          <p class="week-result"><strong>Результат недели:</strong> готовый онлайн-сервис по ссылке.</p>
+        </div>
+        <div class="week-card program-card">
+          <span class="week-num">Неделя 4</span>
+          <h4>GitHub и мышление разработчика</h4>
+          <p>GitHub (что такое Git и GitHub, создание аккаунта). Репозитории (создание, загрузка файлов, коммиты). Практика (загрузка проекта, публичная ссылка).</p>
+          <p class="week-result"><strong>Результат недели:</strong> у вас есть GitHub с загруженным проектом.</p>
+        </div>
+        <div class="week-card program-card">
+          <span class="week-num">Неделя 5</span>
+          <h4>Интерактив и логика</h4>
+          <p>JavaScript без перегруза (переменные, события, примеры из жизни). Интерактив (кнопки, реакции на действия пользователя). Отладка и ошибки (поиск ошибок, работа с console.log).</p>
+          <p class="week-result"><strong>Результат недели:</strong> понимание логики интерактивных сайтов.</p>
+        </div>
+        <div class="week-card program-card">
+          <span class="week-num">Неделя 6</span>
+          <h4>Итоговый проект</h4>
+          <p>Идея проекта (выбор формата: сайт или сервис, план структуры). Реализация (сборка проекта, использование ИИ). Публикация и презентация (GitHub, демонстрация, обратная связь).</p>
+          <p class="week-result"><strong>Результат:</strong> всё собрано в единый результат.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide animate" id="special">
+    <div class="slide-content">
+      <div class="badge">Почему мы</div>
+      <h2 class="slide-title">Что делает курс особенным</h2>
+      <ul class="check-list">
+        <li>Без заучивания</li>
+        <li>Без «вы должны уже знать»</li>
+        <li>Без воды</li>
+        <li>С поддержкой ИИ</li>
+        <li>С результатом уже во время обучения</li>
+      </ul>
+      <p class="cta-line" style="margin-top: 2rem;">Это не курс «про код». Это курс про <strong>уверенность, мышление и создание</strong>.</p>
+    </div>
+  </section>
+
+  <section class="slide animate" id="format">
+    <div class="slide-content">
+      <div class="badge">Участие</div>
+      <h2 class="slide-title">Форматы участия</h2>
+      <p class="slide-subtitle"><span class="count-up" data-count="2" data-suffix=" тарифа">0</span> — под ваш запрос</p>
+      <div class="two-cols" style="margin-top: 1.5rem;">
+        <div class="col-card col-card-tilt" data-tilt>
+          <h3>Тариф БАЗА</h3>
+          <p>Подробности и условия — при записи. Напишите нам, подберём формат.</p>
+        </div>
+        <div class="col-card col-card-tilt" data-tilt>
+          <h3>Тариф PRO</h3>
+          <p>Расширенный вариант с дополнительной поддержкой. Детали — при записи.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide animate" id="tariff-base">
+    <div class="slide-content">
+      <div class="badge">Тариф</div>
+      <h2 class="slide-title">Тариф БАЗА</h2>
+      <p class="slide-body" style="text-align: center; color: var(--text-muted);">Содержание тарифа уточняйте при записи. Напишите нам — вышлем программу и условия.</p>
+      <a href="#final" class="cta-btn" style="margin-top: 1.5rem;">Узнать условия</a>
+    </div>
+  </section>
+
+  <section class="slide animate" id="tariff-pro">
+    <div class="slide-content">
+      <div class="badge">Тариф</div>
+      <h2 class="slide-title">Тариф PRO</h2>
+      <p class="slide-body" style="text-align: center; color: var(--text-muted);">Расширенный формат с дополнительной поддержкой. Подробности — при записи.</p>
+      <a href="#final" class="cta-btn" style="margin-top: 1.5rem;">Узнать условия</a>
+    </div>
+  </section>
+
+  <section class="slide animate" id="bonuses">
+    <div class="slide-content">
+      <div class="badge">Бонусы</div>
+      <h2 class="slide-title">Бонусы</h2>
+      <p class="slide-body" style="text-align: center; color: var(--text-muted);">Список бонусов уточняйте при записи. Напишите нам — расскажем, что входит в курс.</p>
+      <a href="#final" class="cta-btn" style="margin-top: 1.5rem;">Написать нам</a>
+    </div>
+  </section>
+
+  <section class="slide slide-final animate" id="final">
+    <div class="slide-content">
+      <h2 class="slide-title">Остались вопросы?</h2>
+      <p class="slide-subtitle">Напишите нам — поможем выбрать формат и ответим на вопросы.</p>
+      <div class="final-cta-wrap">
+        <a href="#final" class="cta-btn" id="cta-main" data-cta="main">Записаться на курс</a>
+        <a href="#final" class="cta-btn secondary" id="cta-telegram" data-cta="telegram">Написать в Telegram</a>
+      </div>
+      <p class="social-proof">Школа нейросетей и SMM Ксении Барановой</p>
+      <div class="badge" style="margin-top: 2rem;">ВАЙБ-КОДИНГ: С 0 ДО PRO</div>
+    </div>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+    // Highlight active nav dot on scroll
+    const sections = document.querySelectorAll('.slide');
+    const navLinks = document.querySelectorAll('.nav-dots a');
+
+    const totalSlidesEl = document.getElementById('totalSlides');
+    const currentSlideEl = document.getElementById('currentSlide');
+    if (totalSlidesEl) totalSlidesEl.textContent = sections.length;
+
+    function setActive() {
+      const scrollY = window.scrollY;
+      sections.forEach((section, i) => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        if (scrollY >= top - height / 3 && scrollY < top + height - height / 3) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          if (navLinks[i]) navLinks[i].classList.add('active');
+          if (currentSlideEl) currentSlideEl.textContent = i + 1;
+        }
+      });
+    }
+
+    window.addEventListener('scroll', setActive);
+    setActive();
+
+    // Кнопки «Записаться» — куда ведём
+    window.GETCOURSE_APPLICATION_URL = 'https://xeniabaranova-school.ru/application_vibe_cod';
+    window.GETCOURSE_WIDGET_IFRAME_URL = '';
+    window.GETCOURSE_IN_MODAL = false; // true = форма в модалке (iframe), false = открывать в новой вкладке
+    window.GETCOURSE_USE_EMBED = true; // true = в модалке показывается вставка формы GetCourse (код виджета в #courseModalGetcourseEmbed)
+    window.COURSE_FORM_ENDPOINT = '';
+
+    (function() {
+      var modal = document.getElementById('courseModal');
+      var backdrop = document.getElementById('courseModalBackdrop');
+      var closeBtn = document.getElementById('courseModalClose');
+      var formWrap = document.getElementById('courseModalFormWrap');
+      var iframeWrap = document.getElementById('courseModalIframeWrap');
+      var iframe = document.getElementById('courseModalIframe');
+      var form = document.getElementById('courseForm');
+      var successEl = document.getElementById('courseModalSuccess');
+      var endpoint = window.COURSE_FORM_ENDPOINT || '';
+      var getcourseUrl = window.GETCOURSE_APPLICATION_URL || '';
+      var widgetIframeUrl = window.GETCOURSE_WIDGET_IFRAME_URL || '';
+      var getcourseInModal = window.GETCOURSE_IN_MODAL && getcourseUrl;
+      var getcourseUseEmbed = window.GETCOURSE_USE_EMBED && document.getElementById('courseModalGetcourseEmbedWrap');
+
+      var embedWrap = document.getElementById('courseModalGetcourseEmbedWrap');
+      var modalBox = modal ? modal.querySelector('.modal-box') : null;
+      function openModal() {
+        if (getcourseUseEmbed && embedWrap) {
+          embedWrap.style.display = 'block';
+          embedWrap.setAttribute('aria-hidden', 'false');
+          if (formWrap) formWrap.style.display = 'none';
+          if (iframeWrap) { iframeWrap.style.display = 'none'; if (iframe) iframe.src = 'about:blank'; }
+          if (modalBox) { modalBox.classList.add('modal-box--embed'); modalBox.classList.remove('modal-box--iframe'); }
+        } else if (getcourseInModal && iframeWrap && iframe) {
+          iframeWrap.style.display = 'block';
+          iframeWrap.setAttribute('aria-hidden', 'false');
+          iframe.src = widgetIframeUrl || getcourseUrl;
+          if (formWrap) formWrap.style.display = 'none';
+          if (embedWrap) embedWrap.style.display = 'none';
+          if (modalBox) modalBox.classList.add('modal-box--iframe');
+        } else {
+          if (formWrap) formWrap.style.display = '';
+          if (form) form.hidden = false;
+          if (successEl) successEl.hidden = true;
+          if (iframeWrap) { iframeWrap.style.display = 'none'; if (iframe) iframe.src = 'about:blank'; }
+          if (embedWrap) embedWrap.style.display = 'none';
+          if (modalBox) { modalBox.classList.remove('modal-box--iframe'); modalBox.classList.remove('modal-box--embed'); }
+        }
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeBtn.focus();
+      }
+      function closeModal() {
+        modal.classList.remove('open');
+        modal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        if (iframeWrap) { iframeWrap.style.display = 'none'; if (iframe) iframe.src = 'about:blank'; }
+        if (embedWrap) embedWrap.style.display = 'none';
+        if (formWrap) formWrap.style.display = '';
+        if (modalBox) { modalBox.classList.remove('modal-box--iframe'); modalBox.classList.remove('modal-box--embed'); }
+      }
+
+      document.querySelectorAll('a[href="#final"]').forEach(function(a) {
+        if (a.getAttribute('data-cta') === 'telegram') return;
+        a.addEventListener('click', function(e) {
+          e.preventDefault();
+          if (getcourseUrl && !getcourseInModal && !getcourseUseEmbed) {
+            window.open(getcourseUrl, '_blank', 'noopener,noreferrer');
+            return;
+          }
+          openModal();
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closeModal);
+      if (backdrop) backdrop.addEventListener('click', closeModal);
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+      });
+
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        if (!form.checkValidity()) return;
+        var nameEl = form.querySelector('#courseName');
+        var emailEl = form.querySelector('#courseEmail');
+        var phoneEl = form.querySelector('#coursePhone');
+        var submitBtn = form.querySelector('button[type="submit"]');
+        var payload = {
+          name: nameEl ? nameEl.value.trim() : '',
+          email: emailEl ? emailEl.value.trim() : '',
+          contact: phoneEl ? phoneEl.value.trim() : ''
+        };
+        function showSuccess() {
+          form.hidden = true;
+          if (successEl) successEl.hidden = false;
+          setTimeout(closeModal, 2500);
+        }
+        if (endpoint && endpoint.length > 0) {
+          if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = 'Отправка…'; }
+          fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }).then(function() { showSuccess(); }).catch(function() { showSuccess(); }).finally(function() {
+            if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = 'Отправить заявку'; }
+          });
+        } else {
+          showSuccess();
+        }
+      });
+    })();
+
+    // Навигация с клавиатуры: ← и → переключают слайды (но не когда игра 2048 на экране)
+    document.addEventListener('keydown', function(e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var hero = document.getElementById('hero');
+      if (hero) {
+        var rect = hero.getBoundingClientRect();
+        if (rect.top >= -100 && rect.bottom <= window.innerHeight + 100) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+      }
+      const scrollY = window.scrollY;
+      let currentIndex = 0;
+      sections.forEach((section, i) => {
+        if (section.offsetTop <= scrollY + 100) currentIndex = i;
+      });
+      if (e.key === 'ArrowLeft' && currentIndex > 0) {
+        sections[currentIndex - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      if (e.key === 'ArrowRight' && currentIndex < sections.length - 1) {
+        sections[currentIndex + 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+
+    // Анимации при появлении слайда в зоне видимости
+    const observerOptions = { root: null, rootMargin: '0px', threshold: 0.12 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('in-view');
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.slide.animate').forEach(slide => observer.observe(slide));
+
+    // Мини-игра на титуле: 2048
+    (function() {
+      const wrapEl = document.getElementById('gameWrap');
+      const gridEl = document.getElementById('game2048Grid');
+      const overEl = document.getElementById('game2048Over');
+      const scoreEl = document.getElementById('gameScore');
+      const resultEl = document.getElementById('gameResult');
+      const restartBtn = document.getElementById('gameRestart');
+      if (!gridEl || !scoreEl) return;
+
+      const SIZE = 4;
+      let grid = [];
+      let score = 0;
+      let won2048 = false;
+
+      function emptyGrid() {
+        return Array(SIZE).fill(0).map(() => Array(SIZE).fill(0));
+      }
+
+      function slideMerge(line) {
+        const arr = line.filter(x => x !== 0);
+        const res = [];
+        let i = 0;
+        while (i < arr.length) {
+          if (i + 1 < arr.length && arr[i] === arr[i + 1]) {
+            res.push(arr[i] * 2);
+            score += arr[i] * 2;
+            i += 2;
+          } else {
+            res.push(arr[i]);
+            i++;
+          }
+        }
+        while (res.length < SIZE) res.push(0);
+        return res;
+      }
+
+      function moveLeft(g) {
+        const next = g.map(row => slideMerge([...row]));
+        return next;
+      }
+
+      function moveRight(g) {
+        const next = g.map(row => slideMerge([...row].reverse()).reverse());
+        return next;
+      }
+
+      function moveUp(g) {
+        const next = emptyGrid();
+        for (let c = 0; c < SIZE; c++) {
+          const col = [g[0][c], g[1][c], g[2][c], g[3][c]];
+          const merged = slideMerge(col);
+          for (let r = 0; r < SIZE; r++) next[r][c] = merged[r];
+        }
+        return next;
+      }
+
+      function moveDown(g) {
+        const next = emptyGrid();
+        for (let c = 0; c < SIZE; c++) {
+          const col = [g[0][c], g[1][c], g[2][c], g[3][c]].reverse();
+          const merged = slideMerge(col);
+          for (let r = 0; r < SIZE; r++) next[r][c] = merged[3 - r];
+        }
+        return next;
+      }
+
+      function equal(a, b) {
+        for (let r = 0; r < SIZE; r++)
+          for (let c = 0; c < SIZE; c++)
+            if (a[r][c] !== b[r][c]) return false;
+        return true;
+      }
+
+      function emptyCells() {
+        const list = [];
+        for (let r = 0; r < SIZE; r++)
+          for (let c = 0; c < SIZE; c++)
+            if (grid[r][c] === 0) list.push({ r, c });
+        return list;
+      }
+
+      function spawnTile() {
+        const cells = emptyCells();
+        if (cells.length === 0) return;
+        const { r, c } = cells[Math.floor(Math.random() * cells.length)];
+        grid[r][c] = Math.random() < 0.9 ? 2 : 4;
+      }
+
+      function canMove() {
+        for (let r = 0; r < SIZE; r++)
+          for (let c = 0; c < SIZE; c++)
+            if (grid[r][c] === 0) return true;
+        for (let r = 0; r < SIZE; r++)
+          for (let c = 0; c < SIZE - 1; c++)
+            if (grid[r][c] === grid[r][c + 1]) return true;
+        for (let c = 0; c < SIZE; c++)
+          for (let r = 0; r < SIZE - 1; r++)
+            if (grid[r][c] === grid[r + 1][c]) return true;
+        return false;
+      }
+
+      function has2048() {
+        for (let r = 0; r < SIZE; r++)
+          for (let c = 0; c < SIZE; c++)
+            if (grid[r][c] === 2048) return true;
+        return false;
+      }
+
+      function tryMove(dir) {
+        const prevScore = score;
+        let next;
+        if (dir === 'left') next = moveLeft(grid);
+        else if (dir === 'right') next = moveRight(grid);
+        else if (dir === 'up') next = moveUp(grid);
+        else next = moveDown(grid);
+        if (equal(grid, next)) {
+          score = prevScore;
+          return;
+        }
+        grid = next;
+        spawnTile();
+        if (scoreEl) scoreEl.textContent = score;
+        render();
+        if (has2048() && !won2048 && resultEl) {
+          won2048 = true;
+          resultEl.classList.add('show');
+          if (typeof window.runConfetti === 'function') window.runConfetti();
+        }
+        if (!canMove()) {
+          if (overEl) overEl.classList.add('show');
+        }
+      }
+
+      function render() {
+        gridEl.innerHTML = '';
+        for (let r = 0; r < SIZE; r++) {
+          for (let c = 0; c < SIZE; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'game-2048-cell';
+            const val = grid[r][c];
+            if (val > 0) {
+              cell.classList.add('tile-' + val);
+              cell.textContent = val;
+            }
+            gridEl.appendChild(cell);
+          }
+        }
+      }
+
+      function startGame() {
+        grid = emptyGrid();
+        score = 0;
+        won2048 = false;
+        if (scoreEl) scoreEl.textContent = '0';
+        if (resultEl) resultEl.classList.remove('show');
+        if (overEl) overEl.classList.remove('show');
+        spawnTile();
+        spawnTile();
+        render();
+      }
+
+      function handleArrowKey(e) {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) === -1) return;
+        e.preventDefault();
+        e.stopPropagation();
+        if (overEl && overEl.classList.contains('show')) return;
+        if (e.key === 'ArrowLeft') tryMove('left');
+        if (e.key === 'ArrowRight') tryMove('right');
+        if (e.key === 'ArrowUp') tryMove('up');
+        if (e.key === 'ArrowDown') tryMove('down');
+      }
+
+      document.addEventListener('keydown', function(e) {
+        if (['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(e.key) === -1) return;
+        var hero = document.getElementById('hero');
+        if (!hero) return;
+        var rect = hero.getBoundingClientRect();
+        if (rect.top < -100 || rect.bottom > window.innerHeight + 100) return;
+        handleArrowKey(e);
+      }, true);
+
+      if (wrapEl) {
+        wrapEl.addEventListener('keydown', handleArrowKey);
+        wrapEl.addEventListener('click', function() { wrapEl.focus(); });
+        var heroGame = document.getElementById('heroGame');
+        if (heroGame) heroGame.addEventListener('click', function() { wrapEl.focus(); });
+        var touchStartX = 0, touchStartY = 0;
+        wrapEl.addEventListener('touchstart', function(e) {
+          if (e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+        wrapEl.addEventListener('touchend', function(e) {
+          if (e.changedTouches.length !== 1) return;
+          if (overEl && overEl.classList.contains('show')) return;
+          var dx = e.changedTouches[0].clientX - touchStartX;
+          var dy = e.changedTouches[0].clientY - touchStartY;
+          var min = 30;
+          if (Math.abs(dx) < min && Math.abs(dy) < min) return;
+          if (Math.abs(dx) >= Math.abs(dy)) {
+            if (dx > 0) tryMove('right'); else tryMove('left');
+          } else {
+            if (dy > 0) tryMove('down'); else tryMove('up');
+          }
+        }, { passive: true });
+      }
+
+      if (restartBtn) restartBtn.addEventListener('click', startGame);
+
+      var heroSection = document.getElementById('hero');
+      if (heroSection && wrapEl) {
+        var heroIO = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            if (entry.isIntersecting) wrapEl.focus();
+          });
+        }, { threshold: 0.2 });
+        heroIO.observe(heroSection);
+      }
+
+      startGame();
+    })();
+
+    // Лоадер при первом заходе
+    (function() {
+      var loader = document.getElementById('pageLoader');
+      if (!loader) return;
+      var seen = sessionStorage.getItem('vibe-seen');
+      if (seen) {
+        loader.classList.add('hidden');
+        return;
+      }
+      setTimeout(function() {
+        loader.classList.add('hidden');
+        sessionStorage.setItem('vibe-seen', '1');
+      }, 1800);
+    })();
+
+    // Печатающийся заголовок на герое (без сдвига вёрстки — место зарезервировано)
+    (function() {
+      var tw = document.querySelector('.hero-title-tw');
+      var typed = document.querySelector('.hero-title-typed');
+      if (!tw || !typed) return;
+      var prefix = 'ВАЙБ-КОДИНГ: ';
+      var suffix = 'С 0 ДО PRO';
+      var full = prefix + suffix;
+      var index = 0;
+      var delay = 75;
+      function typeNext() {
+        if (index > full.length) {
+          tw.classList.add('done');
+          return;
+        }
+        if (index <= prefix.length) {
+          typed.textContent = full.slice(0, index);
+        } else {
+          typed.innerHTML = prefix + '<span class="accent">' + full.slice(prefix.length, index) + '</span>';
+        }
+        index++;
+        setTimeout(typeNext, index <= prefix.length ? delay : delay * 0.85);
+      }
+      setTimeout(typeNext, 600);
+    })();
+
+    // Раскрытие «Секрет этой страницы» на последнем слайде
+    (function() {
+      var btn = document.getElementById('vibeRevealBtn');
+      var block = document.getElementById('vibeRevealBlock');
+      if (!btn || !block) return;
+      btn.addEventListener('click', function() {
+        block.removeAttribute('hidden');
+        btn.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(function() {
+          block.classList.add('revealed');
+        });
+      });
+    })();
+
+    // Конфетти при победе в 2048
+    (function() {
+      var canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      var ctx = canvas.getContext('2d');
+      var particles = [];
+      var animId = 0;
+      var colors = ['#00e5a0', '#e74c3c', '#fff', '#ffd89b', '#00c896'];
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+      }
+      window.runConfetti = function() {
+        resize();
+        particles = [];
+        for (var i = 0; i < 120; i++) {
+          particles.push({
+            x: Math.random() * canvas.width,
+            y: canvas.height + 20,
+            vx: (Math.random() - 0.5) * 4,
+            vy: -Math.random() * 8 - 6,
+            size: Math.random() * 8 + 4,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rotation: Math.random() * 360
+          });
+        }
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          var alive = 0;
+          particles.forEach(function(p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.2;
+            p.rotation += 4;
+            if (p.y < canvas.height + 50) alive++;
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rotation * Math.PI / 180);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+            ctx.restore();
+          });
+          if (alive > 0) animId = requestAnimationFrame(tick);
+        }
+        tick();
+      };
+      window.addEventListener('resize', resize);
+    })();
+
+    // Фейерверк при появлении слайда «Абсолютно новая программа»
+    (function() {
+      var section = document.getElementById('what-is');
+      var canvas = document.getElementById('what-is-fireworks');
+      if (!section || !canvas) return;
+      var ctx = canvas.getContext('2d');
+      var fired = false;
+      var colors = ['#00e5a0', '#fff', '#ffd89b', '#00c896'];
+      function resize() {
+        canvas.width = section.offsetWidth;
+        canvas.height = section.offsetHeight;
+      }
+      function run() {
+        if (fired) return;
+        fired = true;
+        resize();
+        var cx = canvas.width / 2;
+        var cy = canvas.height / 2 - 40;
+        var particles = [];
+        for (var i = 0; i < 80; i++) {
+          var angle = (Math.PI * 2 * i) / 80 + Math.random() * 0.5;
+          var speed = 3 + Math.random() * 6;
+          particles.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            life: 1,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            size: 2 + Math.random() * 3
+          });
+        }
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          var alive = 0;
+          particles.forEach(function(p) {
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.15;
+            p.vx *= 0.98;
+            p.life -= 0.02;
+            if (p.life > 0) alive++;
+            ctx.globalAlpha = p.life;
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = 1;
+          });
+          if (alive > 0) {
+            requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        tick();
+      }
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (entry.isIntersecting) run();
+        });
+      }, { threshold: 0.3 });
+      io.observe(section);
+      window.addEventListener('resize', resize);
+    })();
+
+    // Счётчики при появлении
+    (function() {
+      var els = document.querySelectorAll('.count-up');
+      if (!els.length) return;
+      var io = new IntersectionObserver(function(entries) {
+        entries.forEach(function(entry) {
+          if (!entry.isIntersecting) return;
+          var el = entry.target;
+          var count = parseInt(el.getAttribute('data-count'), 10) || 0;
+          var suffix = el.getAttribute('data-suffix') || '';
+          var duration = 1200;
+          var start = 0;
+          var startTime = null;
+          function step(now) {
+            if (!startTime) startTime = now;
+            var t = Math.min((now - startTime) / duration, 1);
+            t = 1 - Math.pow(1 - t, 2);
+            var val = Math.round(start + (count - start) * t);
+            el.textContent = val + suffix;
+            if (t < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+          io.unobserve(el);
+        });
+      }, { threshold: 0.3 });
+      els.forEach(function(el) { io.observe(el); });
+    })();
+
+    // След за курсором на герое
+    (function() {
+      var glow = document.getElementById('cursorGlow');
+      var hero = document.getElementById('hero');
+      if (!glow || !hero) return;
+      function update(e) {
+        var rect = hero.getBoundingClientRect();
+        if (rect.top > window.innerHeight || rect.bottom < 0) {
+          glow.classList.remove('visible');
+          return;
+        }
+        glow.style.left = e.clientX + 'px';
+        glow.style.top = e.clientY + 'px';
+        glow.classList.add('visible');
+      }
+      document.addEventListener('mousemove', update);
+      document.addEventListener('mouseleave', function() { glow.classList.remove('visible'); });
+    })();
+
+    // Плавающая кнопка CTA после скролла
+    (function() {
+      var btn = document.getElementById('floatCta');
+      var hero = document.getElementById('hero');
+      if (!btn || !hero) return;
+      function check() {
+        var rect = hero.getBoundingClientRect();
+        if (rect.bottom < 0) btn.classList.add('visible');
+        else btn.classList.remove('visible');
+      }
+      window.addEventListener('scroll', check);
+      window.addEventListener('resize', check);
+    })();
+
+    // Параллакс на герое
+    (function() {
+      var layer = document.getElementById('heroParallaxLayer');
+      if (!layer) return;
+      function update() {
+        var hero = document.getElementById('hero');
+        if (!hero) return;
+        var rect = hero.getBoundingClientRect();
+        var center = rect.top + rect.height / 2;
+        var viewportCenter = window.innerHeight / 2;
+        var offset = (center - viewportCenter) * 0.15;
+        layer.style.transform = 'translateY(' + offset + 'px)';
+      }
+      window.addEventListener('scroll', update);
+      window.addEventListener('resize', update);
+      update();
+    })();
+
+    // 3D наклон карточек тарифов
+    (function() {
+      var cards = document.querySelectorAll('[data-tilt]');
+      cards.forEach(function(card) {
+        card.addEventListener('mousemove', function(e) {
+          var rect = card.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          var tiltX = -y * 8;
+          var tiltY = x * 8;
+          card.style.transform = 'perspective(1000px) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)';
+        });
+        card.addEventListener('mouseleave', function() {
+          card.style.transform = '';
+        });
+      });
+    })();
+    }); // end DOMContentLoaded
+  </script>
+</body>
+</html>
