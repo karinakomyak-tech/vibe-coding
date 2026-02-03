@@ -2085,6 +2085,33 @@
       color: var(--text);
       margin-bottom: 0.35rem;
     }
+    .modal-getcourse-embed-wrap .form-group--checkbox {
+      margin-top: 1rem;
+      margin-bottom: 0;
+      line-height: 1.4;
+    }
+    .modal-getcourse-embed-wrap .form-group--checkbox .form-label-checkbox {
+      display: block !important;
+      writing-mode: horizontal-tb !important;
+      font-weight: 400;
+      font-size: 0.9rem;
+      line-height: 1.4;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .modal-getcourse-embed-wrap .form-group--checkbox .form-label-checkbox input[type="checkbox"] {
+      display: inline-block !important;
+      width: 1rem;
+      height: 1rem;
+      margin: 0 0.25rem 0 0 !important;
+      vertical-align: middle;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .modal-getcourse-embed-wrap .form-group--checkbox .form-label-checkbox span {
+      display: inline !important;
+      writing-mode: horizontal-tb !important;
+    }
     .modal-getcourse-embed-wrap .form-hint {
       display: block;
       font-size: 0.8rem;
@@ -2153,6 +2180,35 @@
       border-color: var(--accent);
       box-shadow: 0 0 0 3px var(--accent-dim);
     }
+    .form-group--checkbox {
+      margin-top: 0.75rem;
+      margin-bottom: 0;
+    }
+    .form-label-checkbox {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 400;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      line-height: 1.4;
+    }
+    .form-label-checkbox input[type="checkbox"] {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin: 0;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .form-label-checkbox a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    .form-label-checkbox a:hover {
+      text-decoration: underline;
+    }
     .form-group--submit {
       margin-top: 1.25rem;
       margin-bottom: 0;
@@ -2185,6 +2241,11 @@
     .modal-getcourse-embed-wrap {
       width: 100%;
       min-height: 280px;
+      max-width: 100%;
+    }
+    #courseModalGetcourseEmbed,
+    #courseModalGetcourseEmbed .course-form {
+      max-width: 100%;
     }
 
     /* Подсказка по клавише ? */
@@ -2235,6 +2296,49 @@
     /* Магнит-эффект для CTA в зоне #final */
     .final-cta-wrap .cta-btn.cta-magnet {
       transition: transform 0.15s ease-out, box-shadow 0.2s ease;
+    }
+
+    /* Подвал (как на xbaranova-neiro.ru) */
+    .site-footer {
+      position: relative;
+      z-index: 20;
+      padding: 2rem 5% 2.5rem;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+    .site-footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .site-footer-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .site-footer-links a:hover {
+      color: var(--accent);
+    }
+    .site-footer-legal {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .site-footer-legal p {
+      margin: 0.35rem 0;
+    }
+    .site-footer-note {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+      margin-top: 1rem;
+      font-style: italic;
     }
   </style>
 </head>
@@ -2293,6 +2397,12 @@
             <div class="form-group"><label for="gc_full_name">Имя</label><input type="text" id="gc_full_name" maxlength="60" placeholder="Введите ваше имя" name="formParams[full_name]" value=""></div>
             <div class="form-group"><label for="gc_phone">Телефон</label><input type="tel" id="gc_phone" name="formParams[phone]" value="" maxlength="60" placeholder="+7 999 888-77-66" inputmode="tel"><small class="form-hint">В международном формате: +7 999 888-77-66</small></div>
             <div class="form-group"><label for="gc_email">Email</label><input type="text" id="gc_email" maxlength="60" placeholder="Введите ваш эл. адрес" name="formParams[email]" value=""></div>
+            <div class="form-group form-group--checkbox">
+              <label class="form-label-checkbox">
+                <input type="checkbox" id="gc_consent" name="formParams[consent]" required aria-required="true" value="1">
+                <span>Я согласен на обработку моих персональных данных.<br>С <a href="https://xeniabaranova-school.ru/politica" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a> ознакомлен.</span>
+              </label>
+            </div>
             <div class="form-group form-group--submit"><button type="submit" id="button3973726" class="cta-btn cta-btn--full" onclick="if(window['btnprs697c7c1b5b1df']){return false;}window['btnprs697c7c1b5b1df']=true;setTimeout(function(){window['btnprs697c7c1b5b1df']=false},6000);return true;">ОТПРАВИТЬ</button></div>
             <input name="formParams[dealCustomFields][762528]" type="hidden">
             <input name="formParams[dealCustomFields][762529]" type="hidden">
@@ -2730,6 +2840,23 @@
     </div>
   </section>
 
+  <footer class="site-footer">
+    <div class="site-footer-links">
+      <a href="https://xeniabaranova-school.ru/oferta_new" target="_blank" rel="noopener noreferrer" class="site-footer-link">Публичная оферта</a>
+      <a href="https://xeniabaranova-school.ru/politica" target="_blank" rel="noopener noreferrer" class="site-footer-link">Политика конфиденциальности</a>
+    </div>
+    <div class="site-footer-legal">
+      <p>ИП Баранова Ксения Николаевна</p>
+      <p>ИНН 027402381827</p>
+      <p>ОГРНИП 317028000116318</p>
+    </div>
+    <p class="site-footer-note">Инстаграм* — признан экстремистской соцсетью и запрещен на территории РФ</p>
+    <div class="site-footer-legal" style="margin-top: 1rem;">
+      <p>Школа лицензирована Министерством образования и науки</p>
+      <p>Регистрационный номер лицензии № Л035-01198-02/00172850</p>
+    </div>
+  </footer>
+
   <script>
     document.addEventListener('DOMContentLoaded', function() {
     // Highlight active nav dot on scroll
@@ -2866,6 +2993,19 @@
       });
     })();
 
+    // Форма GetCourse: без галочки согласия не отправлять
+    (function() {
+      var gcForm = document.getElementById('ltForm5055606');
+      var gcConsent = document.getElementById('gc_consent');
+      if (!gcForm || !gcConsent) return;
+      gcForm.addEventListener('submit', function(e) {
+        if (!gcConsent.checked) {
+          e.preventDefault();
+          gcConsent.focus();
+        }
+      });
+    })();
+
     // Навигация с клавиатуры: ← и → переключают слайды (но не когда игра Тетрис на экране)
     document.addEventListener('keydown', function(e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -2900,6 +3040,17 @@
     }, observerOptions);
 
     document.querySelectorAll('.slide.animate').forEach(slide => observer.observe(slide));
+
+    // Ссылки в подвале — гарантированно открываются (в т.ч. если что-то перехватывает клик)
+    document.querySelectorAll('.site-footer-link').forEach(function(link) {
+      link.addEventListener('click', function(e) {
+        var href = this.getAttribute('href');
+        if (href && href.indexOf('http') === 0) {
+          window.open(href, '_blank', 'noopener,noreferrer');
+          e.preventDefault();
+        }
+      });
+    });
 
     // Подсказка «листай вниз» — скрывать после первого скролла
     (function() {
